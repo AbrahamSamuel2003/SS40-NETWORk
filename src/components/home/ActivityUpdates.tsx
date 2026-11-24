@@ -228,6 +228,7 @@ export function ActivityUpdates({ data = [] }: ActivityUpdatesProps) {
                             <ActivityCard
                                 activity={activity}
                                 variant="mobile-swipe"
+                                priority={idx < 2}
                                 onReadStory={(item) => setActiveModalItem(item)}
                             />
                         </div>

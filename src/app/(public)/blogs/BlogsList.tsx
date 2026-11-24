@@ -142,12 +142,12 @@ export function BlogsList({ initialActivities }: BlogsListProps) {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, scale: 0.95 }}
-                                transition={{ duration: 0.3, delay: index * 0.05 }}
+                                transition={{ duration: 0.2 }}
                             >
                                 <ActivityCard
                                     activity={activity}
                                     variant="grid"
-                                    priority={index < 3}
+                                    priority={index < 6}
                                     onReadStory={(item) => setActiveModalItem(item)}
                                 />
                             </motion.div>
@@ -300,8 +300,10 @@ function ActivityStoryModal({ activity, onClose }: { activity: ActivityItem; onC
                                     fill
                                     sizes="(max-width: 768px) 100vw, 896px"
                                     className="object-cover"
-                                    loading="lazy"
-                                    decoding="async"
+                                    priority
+                                    loading="eager"
+                                    decoding="sync"
+                                    unoptimized={images[activeImgIdx].url?.startsWith('/api/uploads/') || images[activeImgIdx].url?.endsWith('.webp')}
                                 />
                             </motion.div>
                         )}
@@ -348,7 +350,15 @@ function ActivityStoryModal({ activity, onClose }: { activity: ActivityItem; onC
                                         activeImgIdx === idx ? 'border-[#6B9F91] scale-110 shadow-xl' : 'border-white/50 opacity-75 hover:opacity-100'
                                     }`}
                                 >
-                                    <Image src={img.url} alt="" fill sizes="56px" className="object-cover" loading="lazy" />
+                                    <Image
+                                        src={img.url}
+                                        alt=""
+                                        fill
+                                        sizes="56px"
+                                        className="object-cover"
+                                        loading="lazy"
+                                        unoptimized={img.url?.startsWith('/api/uploads/') || img.url?.endsWith('.webp')}
+                                    />
                                 </button>
                             ))}
                         </div>

@@ -187,7 +187,7 @@ export function ActivityCard({ activity, reversed = false, variant = 'alternatin
                     onTouchStart={handleTouchStart}
                     onTouchEnd={handleTouchEnd}
                     onClick={() => onReadStory && onReadStory(activity)}
-                    className="relative w-full h-[200px] sm:h-[220px] bg-gray-950 overflow-hidden cursor-pointer shrink-0 z-0"
+                    className="relative w-full h-[200px] sm:h-[220px] bg-slate-100 dark:bg-slate-800 overflow-hidden cursor-pointer shrink-0 z-0"
                 >
                     <AnimatePresence>
                         {images[currentIndex] && (
@@ -312,7 +312,7 @@ export function ActivityCard({ activity, reversed = false, variant = 'alternatin
                     onTouchStart={handleTouchStart}
                     onTouchEnd={handleTouchEnd}
                     onClick={() => onReadStory && onReadStory(activity)}
-                    className="relative w-full aspect-[16/10] bg-gray-950 overflow-hidden cursor-pointer select-none shrink-0"
+                    className="relative w-full aspect-[16/10] bg-slate-100 dark:bg-slate-800 overflow-hidden cursor-pointer select-none shrink-0"
                 >
                     <AnimatePresence>
                         {images[currentIndex] && (
@@ -441,7 +441,7 @@ export function ActivityCard({ activity, reversed = false, variant = 'alternatin
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
                 onClick={() => onReadStory && onReadStory(activity)}
-                className="relative w-full lg:w-1/2 h-[240px] sm:h-[300px] lg:h-[320px] xl:h-[350px] bg-gray-950 overflow-hidden cursor-pointer select-none shrink-0"
+                className="relative w-full lg:w-1/2 h-[240px] sm:h-[300px] lg:h-[320px] xl:h-[350px] bg-slate-100 dark:bg-slate-800 overflow-hidden cursor-pointer select-none shrink-0"
             >
                 <AnimatePresence>
                     {images[currentIndex] && (

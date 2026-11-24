@@ -9,6 +9,7 @@
     "lint": "next lint",
     "postinstall": "prisma generate",
     "reindex": "tsx scripts/reindex-vector-store.ts",
+    "media:webp": "node scripts/convert-media-to-webp.mjs",
     "analyze": "ANALYZE=true next build"
   },
   "dependencies": {
