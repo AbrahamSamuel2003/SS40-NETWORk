@@ -20,6 +20,14 @@ interface FeaturedProductProps {
     initialData?: any[];
 }
 
+function getCompactProductName(name: string): string {
+    const trimmed = String(name || "").trim();
+    if (/email\s*agent/i.test(trimmed)) return "AI Email Agent";
+    if (/clear\s*invoice/i.test(trimmed)) return "ClearInvoice";
+    if (/talent\s*connect/i.test(trimmed)) return "Talent Connect";
+    return trimmed;
+}
+
 export function FeaturedProduct({ initialData }: FeaturedProductProps = {}) {
     const [products, setProducts] = React.useState<any[]>(initialData || []);
     const [isLoading, setIsLoading] = React.useState(!initialData || initialData.length === 0);
@@ -93,7 +101,10 @@ export function FeaturedProduct({ initialData }: FeaturedProductProps = {}) {
     const currentProduct = displayedProducts[activeTab] || displayedProducts[0];
     const tags = Array.isArray(currentProduct?.tags) ? currentProduct.tags : [];
     const features = Array.isArray(currentProduct?.features) ? currentProduct.features : [];
-    const allChips = features.length > 0 ? features : tags;
+    const rawChips = features.length > 0 ? features : tags;
+    const allChips = rawChips.filter(
+        (chip: unknown) => typeof chip === "string" && chip.trim().length > 0 && !/\.(jpeg|jpg|png|webp|svg|gif|avif)$/i.test(chip.trim())
+    );
 
     return (
         <SectionWrapper id="featured-product" className="bg-[#D8E8E2] scroll-mt-24 relative overflow-hidden py-8 sm:py-12 lg:py-14">
@@ -118,23 +129,27 @@ export function FeaturedProduct({ initialData }: FeaturedProductProps = {}) {
 
                 {/* 1. Interactive Product Switcher Tray (Placed below product section on mobile, above on desktop) */}
                 {displayedProducts.length > 1 && (
-                    <div className="w-full flex justify-center order-2 sm:order-1 mt-3 sm:mt-0 sm:mb-2">
-                        <div className="inline-flex flex-wrap items-center justify-center p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-white/80 backdrop-blur-md border border-[var(--color-border)] shadow-sm gap-1.5 sm:gap-2 max-w-full">
+                    <div className="w-full flex justify-center order-2 sm:order-1 mt-3.5 sm:mt-0 sm:mb-2 px-1 sm:px-0">
+                        <div className="w-full max-w-md sm:max-w-none sm:w-auto grid grid-cols-3 sm:inline-flex sm:flex-row sm:items-center sm:justify-center p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-white/90 backdrop-blur-md border border-[var(--color-border)] shadow-sm gap-1 sm:gap-2">
                             {displayedProducts.map((p, idx) => {
                                 const isActive = activeTab === idx;
+                                const compactName = getCompactProductName(p.name);
                                 return (
                                     <button
                                         key={p.id || idx}
                                         type="button"
                                         onClick={() => setActiveTab(idx)}
                                         className={cn(
-                                            "px-4 sm:px-6 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center justify-center select-none cursor-pointer border",
+                                            "w-full sm:w-auto px-1.5 sm:px-6 py-2 sm:py-2 rounded-lg sm:rounded-xl text-[11px] xs:text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center select-none cursor-pointer border text-center leading-tight truncate",
                                             isActive
                                                 ? "bg-[#0F766E] text-white border-[#0F766E] shadow-sm shadow-[#0F766E]/20 ring-1 ring-[#2DD4BF]/40"
-                                                : "bg-white/90 text-[#334155] border-gray-200/70 hover:border-[#0F766E]/30 hover:bg-white hover:text-[#0F766E]"
+                                                : "bg-transparent sm:bg-white/90 text-[#334155] border-transparent sm:border-gray-200/70 hover:border-[#0F766E]/30 hover:bg-white hover:text-[#0F766E]"
                                         )}
                                     >
-                                        <span className="relative z-10 font-bold tracking-tight">
+                                        <span className="relative z-10 font-bold tracking-tight block sm:hidden truncate">
+                                            {compactName}
+                                        </span>
+                                        <span className="relative z-10 font-bold tracking-tight hidden sm:block whitespace-nowrap">
                                             {p.name}
                                         </span>
                                     </button>
