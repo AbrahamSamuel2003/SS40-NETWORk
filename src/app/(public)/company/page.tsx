@@ -74,7 +74,7 @@ export default function CompanyPage() {
         ],
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "5/4/37a, West Car Street, Petta, Vadakku Ariyanayakipuram, Ambasamudram",
+            "streetAddress": "5/4/37A, West Car Street V, Ariyanayagipuram, Vadakku Ariyanayakipuram",
             "addressLocality": "Tirunelveli",
             "addressRegion": "Tamil Nadu",
             "postalCode": "627603",

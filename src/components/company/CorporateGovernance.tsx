@@ -131,9 +131,9 @@ export function CorporateGovernance() {
                             <div className="p-5 rounded-2xl bg-[#F8FAF9] border border-gray-100 space-y-3">
                                 <p className="text-xs sm:text-sm text-gray-800 font-mono leading-relaxed">
                                     <strong className="text-gray-900 font-bold block mb-1 text-sm">SS40 NETWORK PRIVATE LIMITED</strong>
-                                    Building No. 5/4/37a, West Car Street, Petta,<br />
-                                    Vadakku Ariyanayakipuram, Ambasamudram,<br />
-                                    Tirunelveli — 627603, Tamil Nadu, India.
+                                    5/4/37A, West Car Street V, Ariyanayagipuram,<br />
+                                    Vadakku Ariyanayakipuram,<br />
+                                    Tirunelveli, Tamil Nadu 627603.
                                 </p>
                                 <div className="pt-3 border-t border-gray-200/60 flex flex-wrap items-center gap-2 text-[11px] text-gray-600">
                                     <span className="px-2.5 py-1 rounded-md bg-white border border-gray-200 font-medium">
