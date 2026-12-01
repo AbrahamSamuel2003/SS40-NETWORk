@@ -87,13 +87,13 @@ export async function Footer() {
                     </div>
 
                     {/* Column 4: Contact */}
-                    <div className="flex flex-col items-center md:items-start text-center md:text-left w-full overflow-hidden">
+                    <div className="flex flex-col items-center md:items-start text-center md:text-left w-full min-w-0">
                         <h4 className="text-[var(--color-heading)] font-semibold mb-6 text-center md:text-left w-full">Contact</h4>
                         <ul className="flex flex-col items-center md:items-start gap-4 text-sm text-[var(--color-body-text)] w-full">
                             {config?.contactEmail && (
                                 <li className="flex flex-row items-start justify-center md:justify-start gap-3 w-full">
                                     <Mail className="w-5 h-5 text-[var(--color-primary)] shrink-0 mt-0.5 hidden md:block" />
-                                    <div className="text-center md:text-left">
+                                    <div className="text-center md:text-left min-w-0 flex-1 break-words">
                                         <a href={`mailto:${config.contactEmail}`} className="hover:text-[var(--color-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded">{config.contactEmail}</a>
                                     </div>
                                 </li>
@@ -101,7 +101,7 @@ export async function Footer() {
                             {config?.contactPhone && (
                                 <li className="flex flex-row items-start justify-center md:justify-start gap-3 w-full">
                                     <Phone className="w-5 h-5 text-[var(--color-primary)] shrink-0 mt-0.5 hidden md:block" />
-                                    <div className="text-center md:text-left">
+                                    <div className="text-center md:text-left min-w-0 flex-1">
                                         <a href={`tel:${config.contactPhone.replace(/\s+/g, '')}`} className="hover:text-[var(--color-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded">{config.contactPhone}</a>
                                     </div>
                                 </li>
@@ -109,12 +109,12 @@ export async function Footer() {
                             {/* Registered Office Location */}
                             <li className="flex flex-row items-start justify-center md:justify-start gap-3 w-full pt-1">
                                 <MapPin className="w-5 h-5 text-[var(--color-primary)] shrink-0 mt-0.5 hidden md:block" />
-                                <div className="text-center md:text-left">
+                                <div className="text-center md:text-left min-w-0 flex-1">
                                     <span className="text-[11px] font-bold text-[var(--color-heading)] uppercase tracking-wider block mb-0.5">
                                         Registered Office Location:
                                     </span>
-                                    <span className="text-xs sm:text-sm text-[var(--color-body-text)] leading-relaxed block">
-                                        5/4/37A, West Car Street V, Ariyanayagipuram, Vadakku Ariyanayakipuram, Tirunelveli, Tamil Nadu 627603.
+                                    <span className="text-xs sm:text-sm text-[var(--color-body-text)] leading-relaxed block break-words">
+                                        5/4/37A, WEST CAR STREET, V.ARIYANAYAGIPURAM, Ambasamudram, Tirunelveli, Tamil Nadu, 627603-India.
                                     </span>
                                 </div>
                             </li>
@@ -122,11 +122,11 @@ export async function Footer() {
                             {/* Operational Office Location */}
                             <li className="flex flex-row items-start justify-center md:justify-start gap-3 w-full pt-1">
                                 <MapPin className="w-5 h-5 text-[var(--color-primary)] shrink-0 mt-0.5 hidden md:block" />
-                                <div className="text-center md:text-left">
+                                <div className="text-center md:text-left min-w-0 flex-1">
                                     <span className="text-[11px] font-bold text-[var(--color-heading)] uppercase tracking-wider block mb-0.5">
                                         Operational Office Location:
                                     </span>
-                                    <span className="text-xs sm:text-sm text-[var(--color-body-text)] leading-relaxed block">
+                                    <span className="text-xs sm:text-sm text-[var(--color-body-text)] leading-relaxed block break-words">
                                         1st Floor, Municipal Corporation Incubation Centre (Near by trade centre), Sree Puram, Tirunelveli, Tamil Nadu 627001.
                                     </span>
                                 </div>
