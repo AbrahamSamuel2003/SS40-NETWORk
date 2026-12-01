@@ -125,31 +125,12 @@ export default async function Home() {
     ]
   };
 
-  // Official Google Search Central WebSite Schema for Site Name indexing
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://ss40network.com/#website",
-    "name": "SS40 NETWORK",
-    "alternateName": [
-      "SS40 NETWORK PRIVATE LIMITED",
-      "SS40",
-      "SS40 Network"
-    ],
-    "url": "https://ss40network.com"
-  };
-
   return (
     <div className="w-full flex-col flex">
       {/* Declarative Speculative Preload for Primary LCP Hero Visual */}
       <link rel="preload" href="/images/hero/wing-digital-solutions.png" as="image" type="image/png" />
       <link rel="preload" href="/images/hero/hero-workspace-left.webp" as="image" type="image/webp" />
 
-      {/* Official Google Search Central WebSite Schema for Exact Brand Name */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(sitelinksSchema) }}
