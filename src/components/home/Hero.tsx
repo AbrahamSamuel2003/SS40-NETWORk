@@ -1,24 +1,19 @@
 import * as React from "react";
 import { Container } from "@/components/ui/Container";
-import { HERO_SPACING_CLASSES, cn } from "@/utils/cn";
-import { SynchronizedWingHero } from "./SynchronizedWingHero";
+import { HeroBlurStatement } from "./HeroBlurStatement";
 
 export function Hero() {
     return (
-        <section className={cn("relative w-full overflow-hidden bg-white py-6 sm:py-8 lg:py-10", HERO_SPACING_CLASSES)}>
+        <section className="relative w-full overflow-hidden bg-white min-h-[100svh] pt-20 sm:pt-24 pb-12 sm:pb-16 flex flex-col justify-center">
 
             {/* 1. Minimalist Flowing Wave Gradients with Soft Top Border Fade */}
-            <div 
+            <div
                 className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none"
                 style={{
                     maskImage: "linear-gradient(to bottom, transparent 0%, black 14%, black 100%)",
                     WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 14%, black 100%)"
                 }}
             >
-                {/* Soft Ambient Radial Lighting */}
-                <div className="absolute -top-32 left-1/4 w-[700px] h-[450px] bg-gradient-to-br from-[#2DD4BF]/15 via-[#0F766E]/5 to-transparent rounded-full blur-3xl" />
-                <div className="absolute -bottom-24 right-5 w-[750px] h-[500px] bg-gradient-to-tl from-[#2DD4BF]/12 via-[#D8E8E2]/35 to-transparent rounded-full blur-3xl" />
-
                 {/* Smooth Flowing Wave Curves with Soft Feathered Contour */}
                 <svg
                     className="absolute inset-0 w-full h-full object-cover opacity-50"
@@ -64,24 +59,10 @@ export function Hero() {
             </div>
 
             <Container className="relative z-20">
-                {/* Center Focused Narrative Header */}
-                <div className="flex flex-col items-center text-center max-w-4xl mx-auto mb-8 sm:mb-6 lg:mb-1">
-                    {/* Compact Eyebrow Tag */}
-                    <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-widest bg-[#2DD4BF]/15 border border-[#2DD4BF]/30 text-[#0F766E] mb-2.5 shadow-2xs font-crimson">
-                        GLOBAL SOFTWARE &amp; TECHNOLOGY COMPANY
-                    </div>
-
-                    {/* Headline strictly in 2 lines across all viewports */}
-                    <h1 className="text-[clamp(30px,4.2vw,52px)] font-bold text-[var(--color-heading)] leading-[1.1] tracking-tight mb-2 font-serif font-crimson">
-                        One Company. Three Wings.<br />
-                        <span className="text-[#0F766E]">
-                            Endless Possibilities.
-                        </span>
-                    </h1>
+                {/* Center Focused Editorial Hero */}
+                <div className="flex flex-col items-center text-center max-w-5xl mx-auto">
+                    <HeroBlurStatement />
                 </div>
-
-                {/* Main Visual Centerpiece: Synchronized Automated 3-Wing Hero */}
-                <SynchronizedWingHero />
             </Container>
         </section>
     );

@@ -39,7 +39,6 @@ export function SS40LiveAvatarModal({ isSupportMenuOpen = false }: SS40LiveAvata
     const timerRef = useRef<NodeJS.Timeout | null>(null);
     const collapseTimerRef = useRef<NodeJS.Timeout | null>(null);
     const isHoveredRef = useRef<boolean>(false);
-    const hasInitialTimerRun = useRef<boolean>(false);
     const hasTriggeredFarewell = useRef<boolean>(false);
 
     // Initial check: if server has no key or credits are 0, hide completely
@@ -63,29 +62,6 @@ export function SS40LiveAvatarModal({ isSupportMenuOpen = false }: SS40LiveAvata
             mounted = false;
         };
     }, []);
-
-    // Auto-open after 1.5 seconds in desktop view ONLY (window.innerWidth >= 768).
-    // On mobile view, it must never auto-open and remain strictly in circle shape.
-    useEffect(() => {
-        if (hasInitialTimerRun.current || isConnected || isLoading) return;
-
-        const isDesktop = typeof window !== "undefined" && window.innerWidth >= 768;
-        if (!isDesktop) {
-            hasInitialTimerRun.current = true;
-            return;
-        }
-
-        const initialTimer = setTimeout(() => {
-            hasInitialTimerRun.current = true;
-            if (!isConnected && !isLoading) {
-                setIsCollapsed(false);
-            }
-        }, 1500);
-
-        return () => {
-            clearTimeout(initialTimer);
-        };
-    }, [isConnected, isLoading]);
 
     // Outside-tap listener to collapse when expanded on mobile touch
     useEffect(() => {
@@ -123,14 +99,12 @@ export function SS40LiveAvatarModal({ isSupportMenuOpen = false }: SS40LiveAvata
         if (typeof window !== "undefined" && window.innerWidth < 768) return;
         isHoveredRef.current = false;
         if (isConnected || isLoading) return;
-        if (hasInitialTimerRun.current) {
-            if (collapseTimerRef.current) clearTimeout(collapseTimerRef.current);
-            collapseTimerRef.current = setTimeout(() => {
-                if (!isHoveredRef.current && !isConnected && !isLoading) {
-                    setIsCollapsed(true);
-                }
-            }, 300);
-        }
+        if (collapseTimerRef.current) clearTimeout(collapseTimerRef.current);
+        collapseTimerRef.current = setTimeout(() => {
+            if (!isHoveredRef.current && !isConnected && !isLoading) {
+                setIsCollapsed(true);
+            }
+        }, 300);
     };
 
     // 1-minute countdown timer logic
