@@ -88,7 +88,6 @@ export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
             return;
         }
 
-        hasPreloaderPlayedThisLoad = true;
         document.body.classList.add("preloader-active");
         document.body.classList.remove("preloader-done");
 
@@ -97,15 +96,15 @@ export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
 
         let rafId = 0;
 
-        // 1. Vector build completes (~1.12s)
+        // 1. Vector build completes (~1.88s)
         const assembledTimer = window.setTimeout(() => {
             setPhase("assembled");
-        }, 1130);
+        }, 1880);
 
-        // 2. Brand wordmark fades out after appearing post-circle, before glide
+        // 2. Brand wordmark fades out after brief hold, before FLIP glide
         const mottoTimer = window.setTimeout(() => {
             setMottoVisible(false);
-        }, 1420);
+        }, 2180);
 
         // 3. Measure exact center-to-center Navbar logo FLIP coordinates and glide to top-left
         const mergeTimer = window.setTimeout(() => {
@@ -129,13 +128,14 @@ export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
                 }
                 setPhase("merge");
             });
-        }, 1520);
+        }, 2280);
 
         // 4. Open white backdrop curtain while logo is arriving and signal Hero to start
         const curtainTimer = window.setTimeout(() => {
+            hasPreloaderPlayedThisLoad = true;
             setCurtainOpen(true);
             window.dispatchEvent(new CustomEvent("preloader:revealed"));
-        }, 1640);
+        }, 2480);
 
         // 5. Reveal real Navbar logo underneath at exact landing moment (0ms swap = zero flicker)
         const handoffTimer = window.setTimeout(() => {
@@ -143,12 +143,12 @@ export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
             document.body.classList.add("preloader-done");
             document.body.style.overflow = originalOverflow;
             window.dispatchEvent(new CustomEvent("preloader:revealed"));
-        }, 1900);
+        }, 2820);
 
         // 6. Unmount preloader after 70ms buffer so underlying Navbar logo is fully painted
         const doneTimer = window.setTimeout(() => {
             setPhase("done");
-        }, 1970);
+        }, 2890);
 
         return () => {
             window.cancelAnimationFrame(rafId);

@@ -589,7 +589,7 @@ body.preloader-done .ss40-brand-logo {
   position: absolute;
   inset: 0;
   background: #ffffff;
-  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ss40-backdrop-visible {
@@ -619,7 +619,7 @@ body.preloader-done .ss40-brand-logo {
 }
 
 .ss40-preloader-logo-wrapper.ss40-is-merging {
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ss40-preloader-svg {
@@ -628,13 +628,13 @@ body.preloader-done .ss40-brand-logo {
   display: block;
 }
 
-/* Beat 1: Center dots appear & glide to outer diagonal anchors */
+/* Beat 1: Center dots appear & glide to outer diagonal anchors (0.00s - 0.50s) */
 .ss40-dot-top-right {
-  animation: ss40DotTopRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ss40DotTopRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .ss40-dot-bottom-left {
-  animation: ss40DotBottomLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ss40DotBottomLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes ss40DotTopRight {
@@ -667,18 +667,18 @@ body.preloader-done .ss40-brand-logo {
   }
 }
 
-/* Beat 2: Interlocking double-S circuit paths */
+/* Beat 2: Interlocking double-S circuit paths (0.48s - 1.25s) */
 .ss40-circuit-path-1,
 .ss40-circuit-path-2 {
   stroke-dasharray: 101;
   stroke-dashoffset: 101;
-  animation: ss40DrawStroke 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.26s forwards;
+  animation: ss40DrawStroke 0.77s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
 }
 
 .ss40-circuit-nodes {
   opacity: 0;
   transform-origin: 813px 788px;
-  animation: ss40NodesPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
+  animation: ss40NodesPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.56s forwards;
 }
 
 @keyframes ss40DrawStroke {
@@ -698,14 +698,14 @@ body.preloader-done .ss40-brand-logo {
   }
 }
 
-/* Beat 3: Outer ring sweep */
+/* Beat 3: Outer ring sweep (1.22s - 1.88s) */
 .ss40-outer-ring {
   stroke-dasharray: 101;
   stroke-dashoffset: 101;
-  animation: ss40DrawStroke 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.66s forwards;
+  animation: ss40DrawStroke 0.66s cubic-bezier(0.22, 1, 0.36, 1) 1.22s forwards;
 }
 
-/* Brand wordmark below preloader logo */
+/* Brand wordmark below preloader logo (appears strictly after ring completes) */
 .ss40-preloader-wordmark {
   margin-top: 1.25rem;
   display: flex;
@@ -717,7 +717,7 @@ body.preloader-done .ss40-brand-logo {
 
 .ss40-wordmark-in {
   opacity: 0;
-  animation: ss40WordmarkReveal 0.26s ease-out 1.14s forwards;
+  animation: ss40WordmarkReveal 0.3s ease-out 1.88s forwards;
 }
 
 .ss40-wordmark-out {

@@ -84,7 +84,7 @@ export function HeroBlurStatement() {
         };
 
         window.addEventListener("preloader:revealed", onRevealed);
-        const fallbackTimer = window.setTimeout(onRevealed, 2100);
+        const fallbackTimer = window.setTimeout(onRevealed, 3100);
 
         return () => {
             window.removeEventListener("preloader:revealed", onRevealed);
