@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 type Phase = "building" | "assembled" | "merge" | "done";
 
 const warmedAssetCache = new Set<string>();
+let hasPreloaderPlayedThisLoad = false;
 
 /**
  * Concurrency-limited background image warmer (6 parallel workers).
@@ -51,7 +52,7 @@ function warmImagesInBackground(urls: string[]) {
  */
 export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
     const pathname = usePathname();
-    const [phase, setPhase] = useState<Phase>("building");
+    const [phase, setPhase] = useState<Phase>(() => (hasPreloaderPlayedThisLoad ? "done" : "building"));
     const [curtainOpen, setCurtainOpen] = useState(false);
     const [mottoVisible, setMottoVisible] = useState(true);
     const [logoMergeStyle, setLogoMergeStyle] = useState<React.CSSProperties | undefined>(undefined);
@@ -66,8 +67,9 @@ export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
     }, [preloadUrls]);
 
     useEffect(() => {
-        // Only run the full-screen preloader on initial Homepage entry
-        if (pathname !== "/") {
+        // Never re-run during client-side navigation; only run on initial Homepage load/refresh
+        if (hasPreloaderPlayedThisLoad || pathname !== "/") {
+            hasPreloaderPlayedThisLoad = true;
             document.body.classList.remove("preloader-active");
             document.body.classList.add("preloader-done");
             window.dispatchEvent(new CustomEvent("preloader:revealed"));
@@ -77,6 +79,7 @@ export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
 
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (prefersReduced) {
+            hasPreloaderPlayedThisLoad = true;
             document.body.classList.remove("preloader-active");
             document.body.classList.add("preloader-done");
             window.dispatchEvent(new CustomEvent("preloader:revealed"));
@@ -85,6 +88,7 @@ export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
             return;
         }
 
+        hasPreloaderPlayedThisLoad = true;
         document.body.classList.add("preloader-active");
         document.body.classList.remove("preloader-done");
 
@@ -93,15 +97,15 @@ export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
 
         let rafId = 0;
 
-        // 1. Vector build completes (~1.85s)
+        // 1. Vector build completes (~1.12s)
         const assembledTimer = window.setTimeout(() => {
             setPhase("assembled");
-        }, 1880);
+        }, 1130);
 
-        // 2. Brand wordmark fades out after being read, before the emblem glides to the Navbar
+        // 2. Brand wordmark fades out after appearing post-circle, before glide
         const mottoTimer = window.setTimeout(() => {
             setMottoVisible(false);
-        }, 2400);
+        }, 1420);
 
         // 3. Measure exact center-to-center Navbar logo FLIP coordinates and glide to top-left
         const mergeTimer = window.setTimeout(() => {
@@ -125,13 +129,13 @@ export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
                 }
                 setPhase("merge");
             });
-        }, 2550);
+        }, 1520);
 
         // 4. Open white backdrop curtain while logo is arriving and signal Hero to start
         const curtainTimer = window.setTimeout(() => {
             setCurtainOpen(true);
             window.dispatchEvent(new CustomEvent("preloader:revealed"));
-        }, 2750);
+        }, 1640);
 
         // 5. Reveal real Navbar logo underneath at exact landing moment (0ms swap = zero flicker)
         const handoffTimer = window.setTimeout(() => {
@@ -139,12 +143,12 @@ export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
             document.body.classList.add("preloader-done");
             document.body.style.overflow = originalOverflow;
             window.dispatchEvent(new CustomEvent("preloader:revealed"));
-        }, 3080);
+        }, 1900);
 
-        // 6. Unmount preloader after 80ms buffer so underlying Navbar logo is fully painted
+        // 6. Unmount preloader after 70ms buffer so underlying Navbar logo is fully painted
         const doneTimer = window.setTimeout(() => {
             setPhase("done");
-        }, 3160);
+        }, 1970);
 
         return () => {
             window.cancelAnimationFrame(rafId);
