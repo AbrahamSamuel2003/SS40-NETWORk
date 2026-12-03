@@ -153,7 +153,7 @@ export function Navbar({ config }: { config?: SiteConfigData | null }) {
                                 alt={`${companyName} Official Logo`}
                                 width={48}
                                 height={48}
-                                className="h-8 md:h-10 w-auto object-contain shrink-0 mix-blend-multiply"
+                                className="ss40-brand-logo h-8 md:h-10 w-auto object-contain shrink-0 mix-blend-multiply"
                                 priority
                             />
                         )}

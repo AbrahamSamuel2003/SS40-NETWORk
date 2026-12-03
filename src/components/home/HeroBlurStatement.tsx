@@ -62,14 +62,38 @@ const LAYOUT_TRANSITION = {
  */
 export function HeroBlurStatement() {
     const reduceMotion = !!useReducedMotion();
-    const [visibleSteps, setVisibleSteps] = React.useState<number>(reduceMotion ? 4 : 1);
+    const [hasStarted, setHasStarted] = React.useState<boolean>(reduceMotion);
+    const [visibleSteps, setVisibleSteps] = React.useState<number>(reduceMotion ? 4 : 0);
 
+    // Synchronize Hero reveal with Preloader completion (matching biz-bond)
     React.useEffect(() => {
         if (reduceMotion) {
+            setHasStarted(true);
             setVisibleSteps(4);
             return;
         }
-        if (visibleSteps >= 4) return;
+        if (typeof document !== "undefined" && document.body.classList.contains("preloader-done")) {
+            setHasStarted(true);
+            setVisibleSteps(1);
+            return;
+        }
+
+        const onRevealed = () => {
+            setHasStarted(true);
+            setVisibleSteps((prev) => (prev === 0 ? 1 : prev));
+        };
+
+        window.addEventListener("preloader:revealed", onRevealed);
+        const fallbackTimer = window.setTimeout(onRevealed, 3400);
+
+        return () => {
+            window.removeEventListener("preloader:revealed", onRevealed);
+            window.clearTimeout(fallbackTimer);
+        };
+    }, [reduceMotion]);
+
+    React.useEffect(() => {
+        if (!hasStarted || reduceMotion || visibleSteps === 0 || visibleSteps >= 4) return;
 
         const currentLine = POINTS[visibleSteps - 1];
         const delay = currentLine ? stepDelayMs(currentLine) : 700;
@@ -79,7 +103,7 @@ export function HeroBlurStatement() {
         }, delay);
 
         return () => clearTimeout(timer);
-    }, [visibleSteps, reduceMotion]);
+    }, [hasStarted, visibleSteps, reduceMotion]);
 
     const parsedPoints = React.useMemo(
         () => POINTS.map((line) => parseWords(line)),

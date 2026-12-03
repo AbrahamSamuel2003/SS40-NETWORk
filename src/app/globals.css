@@ -567,3 +567,173 @@
   background-color: rgba(15, 118, 110, 0.5);
 }
 
+/* ─── SS40 NETWORK Vector Preloader & FLIP Navbar Handoff ─── */
+body.preloader-active .ss40-brand-logo {
+  opacity: 0;
+  visibility: hidden;
+}
+
+body.preloader-done .ss40-brand-logo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ss40-preloader-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: all;
+}
+
+.ss40-preloader-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ss40-backdrop-visible {
+  opacity: 1;
+}
+
+.ss40-backdrop-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ss40-preloader-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ss40-preloader-logo-wrapper {
+  width: clamp(132px, 24vw, 184px);
+  height: clamp(132px, 24vw, 184px);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.ss40-preloader-logo-wrapper.ss40-is-merging {
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ss40-preloader-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Beat 1: Center dots appear & glide to outer diagonal anchors */
+.ss40-dot-top-right {
+  animation: ss40DotTopRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ss40-dot-bottom-left {
+  animation: ss40DotBottomLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ss40DotTopRight {
+  0% {
+    opacity: 0;
+    transform: translate(-32px, 0) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-32px, 0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(165px, -397px) scale(1);
+  }
+}
+
+@keyframes ss40DotBottomLeft {
+  0% {
+    opacity: 0;
+    transform: translate(32px, 0) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(32px, 0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-153px, 379px) scale(1);
+  }
+}
+
+/* Beat 2: Interlocking double-S circuit paths */
+.ss40-circuit-path-1,
+.ss40-circuit-path-2 {
+  stroke-dasharray: 101;
+  stroke-dashoffset: 101;
+  animation: ss40DrawStroke 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+}
+
+.ss40-circuit-nodes {
+  opacity: 0;
+  transform-origin: 813px 788px;
+  animation: ss40NodesPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards;
+}
+
+@keyframes ss40DrawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ss40NodesPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Beat 3: Outer ring sweep */
+.ss40-outer-ring {
+  stroke-dasharray: 101;
+  stroke-dashoffset: 101;
+  animation: ss40DrawStroke 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+}
+
+/* Brand wordmark below preloader logo */
+.ss40-preloader-wordmark {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+
+.ss40-wordmark-in {
+  opacity: 0;
+  animation: ss40WordmarkReveal 0.42s ease-out 1.88s forwards;
+}
+
+.ss40-wordmark-out {
+  opacity: 0 !important;
+  transform: translateY(-6px);
+  transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+}
+
+@keyframes ss40WordmarkReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
