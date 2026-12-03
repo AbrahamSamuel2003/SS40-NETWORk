@@ -303,7 +303,7 @@ export function BestProjects({ projects = [] }: BestProjectsProps) {
                                             layout
                                             layoutId={`project-img-wrapper-${project.id}`}
                                             transition={{ duration: 0.48, ease: SMOOTH_EASE }}
-                                            className="relative w-full aspect-video bg-slate-900 overflow-hidden shrink-0 border-b border-gray-100"
+                                            className="relative w-full aspect-video bg-slate-100 overflow-hidden shrink-0 border-b border-gray-100"
                                         >
                                             {project.image || project.imageUrl ? (
                                                 <Image
@@ -311,6 +311,7 @@ export function BestProjects({ projects = [] }: BestProjectsProps) {
                                                     alt={project.title}
                                                     fill
                                                     sizes="(max-width: 1024px) 33vw, 400px"
+                                                    unoptimized={(project.image || project.imageUrl)?.startsWith('/api/uploads/') || (project.image || project.imageUrl)?.endsWith('.webp') || (project.image || project.imageUrl)?.endsWith('.avif')}
                                                     className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out transform-gpu will-change-transform"
                                                 />
                                             ) : (
@@ -390,7 +391,7 @@ export function BestProjects({ projects = [] }: BestProjectsProps) {
                                                     layout
                                                     layoutId={`project-img-wrapper-${spotlightProject.id}`}
                                                     transition={{ duration: 0.48, ease: SMOOTH_EASE }}
-                                                    className="w-full lg:w-7/12 aspect-video lg:aspect-auto min-h-[300px] lg:min-h-[360px] relative bg-slate-900 overflow-hidden shrink-0 border-b lg:border-b-0 lg:border-r border-gray-100"
+                                                    className="w-full lg:w-7/12 aspect-video lg:aspect-auto min-h-[300px] lg:min-h-[360px] relative bg-slate-100 overflow-hidden shrink-0 border-b lg:border-b-0 lg:border-r border-gray-100"
                                                 >
                                                     {spotlightProject.image || spotlightProject.imageUrl ? (
                                                         <Image
@@ -398,6 +399,7 @@ export function BestProjects({ projects = [] }: BestProjectsProps) {
                                                             alt={spotlightProject.title}
                                                             fill
                                                             sizes="(max-width: 1200px) 60vw, 700px"
+                                                            unoptimized={(spotlightProject.image || spotlightProject.imageUrl)?.startsWith('/api/uploads/') || (spotlightProject.image || spotlightProject.imageUrl)?.endsWith('.webp') || (spotlightProject.image || spotlightProject.imageUrl)?.endsWith('.avif')}
                                                             className="object-cover transform-gpu will-change-transform"
                                                         />
                                                     ) : (
@@ -517,7 +519,7 @@ export function BestProjects({ projects = [] }: BestProjectsProps) {
                                                                 layout
                                                                 layoutId={`project-img-wrapper-${project.id}`}
                                                                 transition={{ duration: 0.48, ease: SMOOTH_EASE }}
-                                                                className="w-40 sm:w-48 aspect-video relative bg-slate-900 shrink-0 overflow-hidden border-r border-gray-100"
+                                                                className="w-40 sm:w-48 aspect-video relative bg-slate-100 shrink-0 overflow-hidden border-r border-gray-100"
                                                             >
                                                                 {project.image || project.imageUrl ? (
                                                                     <Image
@@ -525,6 +527,7 @@ export function BestProjects({ projects = [] }: BestProjectsProps) {
                                                                         alt={project.title}
                                                                         fill
                                                                         sizes="192px"
+                                                                        unoptimized={(project.image || project.imageUrl)?.startsWith('/api/uploads/') || (project.image || project.imageUrl)?.endsWith('.webp') || (project.image || project.imageUrl)?.endsWith('.avif')}
                                                                         className="object-cover group-hover:scale-105 transition-transform duration-300 transform-gpu will-change-transform"
                                                                     />
                                                                 ) : (

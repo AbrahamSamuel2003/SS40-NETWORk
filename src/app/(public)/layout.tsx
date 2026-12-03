@@ -5,12 +5,16 @@ import { Footer } from '@/components/layout/Footer';
 import { FloatingSupportHub } from '@/components/ui/FloatingSupportHub';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { getSiteConfig } from '@/lib/site-config';
+import { getPreloadAssetUrls } from '@/lib/preload-assets';
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-    const config = await getSiteConfig();
+    const [config, preloadUrls] = await Promise.all([
+        getSiteConfig(),
+        getPreloadAssetUrls(),
+    ]);
     return (
         <SmoothScrollProvider>
-            <Preloader />
+            <Preloader preloadUrls={preloadUrls} />
             <Navbar config={config} />
             <main className="flex-grow flex flex-col">
                 {children}

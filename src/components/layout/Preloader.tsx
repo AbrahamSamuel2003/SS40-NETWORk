@@ -5,12 +5,51 @@ import { usePathname } from "next/navigation";
 
 type Phase = "building" | "assembled" | "merge" | "done";
 
+const warmedAssetCache = new Set<string>();
+
+/**
+ * Concurrency-limited background image warmer (6 parallel workers).
+ * Downloads and decodes images into browser cache during the preloader window
+ * so navigating to /blogs, /company, /products, /digital-solutions, or /academics is instant.
+ */
+function warmImagesInBackground(urls: string[]) {
+    if (typeof window === "undefined" || !urls.length) return;
+    const queue = urls.filter((u) => u && !warmedAssetCache.has(u));
+    if (!queue.length) return;
+
+    let cursor = 0;
+    const CONCURRENCY = 6;
+
+    const worker = () => {
+        if (cursor >= queue.length) return;
+        const url = queue[cursor++];
+        warmedAssetCache.add(url);
+
+        const img = new window.Image();
+        img.decoding = "async";
+        img.onload = () => {
+            if (typeof img.decode === "function") {
+                img.decode().catch(() => undefined).finally(worker);
+            } else {
+                worker();
+            }
+        };
+        img.onerror = worker;
+        img.src = url;
+    };
+
+    const workers = Math.min(CONCURRENCY, queue.length);
+    for (let i = 0; i < workers; i++) {
+        worker();
+    }
+}
+
 /**
  * SS40 NETWORK Vector Preloader
  * Replicates the signature dot-split -> interlocking circuit -> ring-trace choreography
  * in crisp inline SVG (eliminating stray corner lines) and FLIP-glides to the Navbar logo.
  */
-export function Preloader() {
+export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
     const pathname = usePathname();
     const [phase, setPhase] = useState<Phase>("building");
     const [curtainOpen, setCurtainOpen] = useState(false);
@@ -18,6 +57,13 @@ export function Preloader() {
     const [logoMergeStyle, setLogoMergeStyle] = useState<React.CSSProperties | undefined>(undefined);
 
     const splashLogoRef = useRef<HTMLDivElement | null>(null);
+
+    // Warm all site-wide images (blogs, certifications, products, projects) in background immediately
+    useEffect(() => {
+        if (preloadUrls.length > 0) {
+            warmImagesInBackground(preloadUrls);
+        }
+    }, [preloadUrls]);
 
     useEffect(() => {
         // Only run the full-screen preloader on initial Homepage entry

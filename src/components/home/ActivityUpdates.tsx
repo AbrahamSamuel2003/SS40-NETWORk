@@ -404,7 +404,7 @@ function ActivityStoryModal({ activity, onClose }: { activity: ActivityItem; onC
                 {/* MODAL IMAGE CAROUSEL (FULL-BLEED COVER IMAGE) */}
                 <div
                     ref={modalImageBoxRef}
-                    className="relative w-full h-[280px] sm:h-[380px] lg:h-[440px] bg-slate-900 shrink-0 overflow-hidden group select-none"
+                    className="relative w-full h-[280px] sm:h-[380px] lg:h-[440px] bg-slate-100 shrink-0 overflow-hidden group select-none"
                 >
                     <AnimatePresence mode="wait">
                         {images[activeImgIdx] && (
@@ -422,8 +422,10 @@ function ActivityStoryModal({ activity, onClose }: { activity: ActivityItem; onC
                                     fill
                                     sizes="(max-width: 768px) 100vw, 896px"
                                     className="object-cover"
-                                    loading="lazy"
-                                    decoding="async"
+                                    priority
+                                    loading="eager"
+                                    decoding="sync"
+                                    unoptimized={images[activeImgIdx].url?.startsWith('/api/uploads/') || images[activeImgIdx].url?.endsWith('.webp') || images[activeImgIdx].url?.endsWith('.avif')}
                                 />
                             </motion.div>
                         )}
@@ -470,7 +472,15 @@ function ActivityStoryModal({ activity, onClose }: { activity: ActivityItem; onC
                                         activeImgIdx === idx ? 'border-[#6B9F91] scale-110 shadow-xl' : 'border-white/50 opacity-75 hover:opacity-100'
                                     }`}
                                 >
-                                    <Image src={img.url} alt="" fill sizes="56px" className="object-cover" loading="lazy" />
+                                    <Image
+                                        src={img.url}
+                                        alt=""
+                                        fill
+                                        sizes="56px"
+                                        className="object-cover"
+                                        loading="eager"
+                                        unoptimized={img.url?.startsWith('/api/uploads/') || img.url?.endsWith('.webp') || img.url?.endsWith('.avif')}
+                                    />
                                 </button>
                             ))}
                         </div>

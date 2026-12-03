@@ -266,9 +266,10 @@ export function FeaturedProduct({ initialData }: FeaturedProductProps = {}) {
                                                     alt={`${p.name} - Software Solution by SS40 NETWORK`}
                                                     width={700}
                                                     height={400}
-                                                    priority={idx === 0}
-                                                    loading={idx === 0 ? "eager" : "lazy"}
+                                                    priority
+                                                    loading="eager"
                                                     decoding="async"
+                                                    unoptimized={p.screenshotUrl?.startsWith('/api/uploads/') || p.screenshotUrl?.endsWith('.webp') || p.screenshotUrl?.endsWith('.avif')}
                                                     sizes="(max-width: 768px) 100vw, 600px"
                                                     className="block w-auto max-w-full h-auto max-h-[170px] xs:max-h-[200px] sm:max-h-[260px] lg:max-h-[320px] rounded-xl select-none filter drop-shadow-[0_10px_24px_rgba(15,118,110,0.16)] transition-transform duration-300 hover:scale-[1.01] object-contain"
                                                 />

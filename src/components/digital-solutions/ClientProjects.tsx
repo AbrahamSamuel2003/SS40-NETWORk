@@ -237,7 +237,7 @@ export function ClientProjects({ initialData }: ClientProjectsProps = {}) {
                                                 layout
                                                 layoutId={`client-img-wrapper-${key}`}
                                                 transition={{ duration: 0.48, ease: SMOOTH_EASE }}
-                                                className="relative w-full aspect-video bg-slate-900 overflow-hidden shrink-0 border-b border-gray-100"
+                                                className="relative w-full aspect-video bg-slate-100 overflow-hidden shrink-0 border-b border-gray-100"
                                             >
                                                 {project.isConfidential ? (
                                                     <ConfidentialPreviewPlaceholder />
@@ -247,6 +247,7 @@ export function ClientProjects({ initialData }: ClientProjectsProps = {}) {
                                                         alt={project.title}
                                                         fill
                                                         sizes="(max-width: 1024px) 33vw, 400px"
+                                                        unoptimized={project.imageUrl?.startsWith('/api/uploads/') || project.imageUrl?.endsWith('.webp') || project.imageUrl?.endsWith('.avif')}
                                                         className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out transform-gpu will-change-transform"
                                                     />
                                                 ) : (
@@ -330,7 +331,7 @@ export function ClientProjects({ initialData }: ClientProjectsProps = {}) {
                                                     layout
                                                     layoutId={`client-img-wrapper-${spotlightKey}`}
                                                     transition={{ duration: 0.48, ease: SMOOTH_EASE }}
-                                                    className="w-full lg:w-7/12 aspect-video lg:aspect-auto min-h-[300px] lg:min-h-[360px] relative bg-slate-900 overflow-hidden shrink-0 border-b lg:border-b-0 lg:border-r border-gray-100"
+                                                    className="w-full lg:w-7/12 aspect-video lg:aspect-auto min-h-[300px] lg:min-h-[360px] relative bg-slate-100 overflow-hidden shrink-0 border-b lg:border-b-0 lg:border-r border-gray-100"
                                                 >
                                                     {spotlightProject.isConfidential ? (
                                                         <div className="w-full h-full min-h-[300px] lg:min-h-[360px] bg-gradient-to-br from-gray-950 via-slate-900 to-teal-950 p-8 flex flex-col items-center justify-center text-center text-white shadow-2xl relative overflow-hidden">
@@ -350,6 +351,7 @@ export function ClientProjects({ initialData }: ClientProjectsProps = {}) {
                                                             alt={spotlightProject.title}
                                                             fill
                                                             sizes="(max-width: 1200px) 60vw, 700px"
+                                                            unoptimized={spotlightProject.imageUrl?.startsWith('/api/uploads/') || spotlightProject.imageUrl?.endsWith('.webp') || spotlightProject.imageUrl?.endsWith('.avif')}
                                                             className="object-cover transform-gpu will-change-transform"
                                                         />
                                                     ) : (
@@ -479,7 +481,7 @@ export function ClientProjects({ initialData }: ClientProjectsProps = {}) {
                                                                 layout
                                                                 layoutId={`client-img-wrapper-${dockKey}`}
                                                                 transition={{ duration: 0.48, ease: SMOOTH_EASE }}
-                                                                className="w-40 sm:w-48 aspect-video relative bg-slate-900 shrink-0 overflow-hidden border-r border-gray-100"
+                                                                className="w-40 sm:w-48 aspect-video relative bg-slate-100 shrink-0 overflow-hidden border-r border-gray-100"
                                                             >
                                                                 {project.isConfidential ? (
                                                                     <div className="w-full h-full bg-gradient-to-br from-gray-950 to-slate-900 flex flex-col items-center justify-center p-2 text-center">
@@ -492,6 +494,7 @@ export function ClientProjects({ initialData }: ClientProjectsProps = {}) {
                                                                         alt={project.title}
                                                                         fill
                                                                         sizes="192px"
+                                                                        unoptimized={project.imageUrl?.startsWith('/api/uploads/') || project.imageUrl?.endsWith('.webp') || project.imageUrl?.endsWith('.avif')}
                                                                         className="object-cover group-hover:scale-105 transition-transform duration-300 transform-gpu will-change-transform"
                                                                     />
                                                                 ) : (
@@ -755,7 +758,7 @@ function ClientProjectModal({ project, onClose }: { project: any; onClose: () =>
                 </button>
 
                 {/* Cover Image or Confidential Banner */}
-                <div className="w-full h-[220px] sm:h-[300px] bg-slate-900 shrink-0 relative overflow-hidden flex items-center justify-center">
+                <div className={`w-full h-[220px] sm:h-[300px] ${project.isConfidential ? 'bg-slate-900' : 'bg-slate-100'} shrink-0 relative overflow-hidden flex items-center justify-center`}>
                     {project.isConfidential ? (
                         <div className="flex flex-col items-center justify-center p-6 text-center text-white">
                             <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center mb-2 text-[#2DD4BF]">
@@ -770,6 +773,7 @@ function ClientProjectModal({ project, onClose }: { project: any; onClose: () =>
                             alt={project.title}
                             fill
                             priority
+                            unoptimized={project.imageUrl?.startsWith('/api/uploads/') || project.imageUrl?.endsWith('.webp') || project.imageUrl?.endsWith('.avif')}
                             sizes="(max-width: 1024px) 100vw, 800px"
                             className="object-cover"
                         />
