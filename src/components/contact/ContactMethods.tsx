@@ -125,9 +125,8 @@ export function ContactMethods({ config }: { config?: SiteConfigData | null }) {
                                             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#EDF5F2] border border-[#0F766E]/15 flex items-center justify-center text-[#0F766E] group-hover:bg-[#0F766E] group-hover:text-white transition-all duration-300 shadow-2xs shrink-0">
                                                 <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                                             </div>
-                                            <h3 className="text-xs sm:text-base md:text-lg font-bold text-[#0F172A] font-serif group-hover:text-[#0F766E] transition-colors truncate">
-                                                <span className="sm:hidden">{channel.mobileTitle}</span>
-                                                <span className="hidden sm:inline">{channel.title}</span>
+                                            <h3 className="hidden sm:block text-base md:text-lg font-bold text-[#0F172A] font-serif group-hover:text-[#0F766E] transition-colors truncate">
+                                                {channel.title}
                                             </h3>
                                         </div>
                                         <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 group-hover:text-[#0F766E] group-hover:bg-[#EDF5F2] transition-colors shrink-0">
