@@ -19,7 +19,7 @@ function warmImagesInBackground(urls: string[]) {
     if (!queue.length) return;
 
     let cursor = 0;
-    const CONCURRENCY = 6;
+    const CONCURRENCY = 2;
 
     const worker = () => {
         if (cursor >= queue.length) return;
@@ -28,6 +28,9 @@ function warmImagesInBackground(urls: string[]) {
 
         const img = new window.Image();
         img.decoding = "async";
+        if ("fetchPriority" in img) {
+            (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = "low";
+        }
         img.onload = () => {
             if (typeof img.decode === "function") {
                 img.decode().catch(() => undefined).finally(worker);
@@ -59,12 +62,32 @@ export function Preloader({ preloadUrls = [] }: { preloadUrls?: string[] }) {
 
     const splashLogoRef = useRef<HTMLDivElement | null>(null);
 
-    // Warm all site-wide images (blogs, certifications, products, projects) in background immediately
+    // Schedule background image warming ONLY after initial paint/preloader finishes so startup stays 60fps
     useEffect(() => {
-        if (preloadUrls.length > 0) {
-            warmImagesInBackground(preloadUrls);
-        }
-    }, [preloadUrls]);
+        if (!preloadUrls.length) return;
+        const delayMs = pathname === "/" && !hasPreloaderPlayedThisLoad ? 2950 : 1200;
+        let idleId: number | undefined;
+
+        const timerId = window.setTimeout(() => {
+            const win = window as Window & {
+                requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+                cancelIdleCallback?: (id: number) => void;
+            };
+            if (typeof win.requestIdleCallback === "function") {
+                idleId = win.requestIdleCallback(() => warmImagesInBackground(preloadUrls), { timeout: 2000 });
+            } else {
+                warmImagesInBackground(preloadUrls);
+            }
+        }, delayMs);
+
+        return () => {
+            window.clearTimeout(timerId);
+            const win = window as Window & { cancelIdleCallback?: (id: number) => void };
+            if (idleId !== undefined && typeof win.cancelIdleCallback === "function") {
+                win.cancelIdleCallback(idleId);
+            }
+        };
+    }, [preloadUrls, pathname]);
 
     useEffect(() => {
         // Never re-run during client-side navigation; only run on initial Homepage load/refresh

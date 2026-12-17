@@ -583,12 +583,15 @@ body.preloader-done .ss40-brand-logo {
   inset: 0;
   z-index: 9999;
   pointer-events: all;
+  contain: layout style paint;
+  transform: translateZ(0);
 }
 
 .ss40-preloader-backdrop {
   position: absolute;
   inset: 0;
   background: #ffffff;
+  will-change: opacity;
   transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -630,10 +633,12 @@ body.preloader-done .ss40-brand-logo {
 
 /* Beat 1: Center dots appear & glide to outer diagonal anchors (0.00s - 0.50s) */
 .ss40-dot-top-right {
+  will-change: transform, opacity;
   animation: ss40DotTopRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .ss40-dot-bottom-left {
+  will-change: transform, opacity;
   animation: ss40DotBottomLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
